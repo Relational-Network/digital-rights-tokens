@@ -21,6 +21,7 @@ pub struct RegisterDrt<'info> {
 
     #[account(
         has_one = owner @ DrtError::Unauthorized,
+        constraint = !pool.sealed @ DrtError::PoolSealed,
         seeds = [POOL_SEED, pool.uuid.as_ref()],
         bump = pool.bump,
     )]

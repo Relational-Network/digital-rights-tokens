@@ -56,4 +56,12 @@ pub mod digital_rights_tokens {
     pub fn revoke_grant(ctx: Context<RevokeGrant>, commitment: [u8; 32]) -> Result<()> {
         instructions::revoke_grant::revoke_grant_handler(ctx, commitment)
     }
+
+    /// Permanently seal a pool's DRT composition. After sealing, `register_drt`
+    /// is rejected — the set of DRTs under the pool becomes immutable. Grant
+    /// and revoke flows are unaffected. Attempting to seal an already-sealed
+    /// pool returns `PoolSealed`.
+    pub fn seal_pool(ctx: Context<SealPool>) -> Result<()> {
+        instructions::seal_pool::seal_pool_handler(ctx)
+    }
 }

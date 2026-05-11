@@ -15,4 +15,6 @@ pub enum DrtError {
     DrtMintMismatch,
     #[msg("Grant does not belong to the supplied DRT config")]
     GrantDrtMismatch,
+    #[msg("Pool is sealed and cannot accept new DRT registrations")]
+    PoolSealed,
 }

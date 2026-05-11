@@ -37,3 +37,9 @@ pub struct RightRevoked {
     pub commitment: [u8; 32],
     pub revoked_at: i64,
 }
+
+#[event]
+pub struct PoolSealed {
+    pub pool: Pubkey,
+    pub sealed_at: i64,
+}

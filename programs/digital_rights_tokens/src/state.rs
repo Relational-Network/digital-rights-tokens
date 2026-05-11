@@ -10,12 +10,16 @@ pub struct Pool {
     pub uuid: [u8; 16],
     pub owner: Pubkey,
     pub created_at: i64,
+    /// Once `true`, the pool's DRT composition is permanently frozen:
+    /// `register_drt` is rejected and `seal_pool` itself becomes idempotent-fail.
+    /// Grants and revocations are unaffected.
+    pub sealed: bool,
     pub bump: u8,
 }
 
 impl Pool {
-    /// 16 + 32 + 8 + 1
-    pub const SIZE: usize = 16 + 32 + 8 + 1;
+    /// 16 + 32 + 8 + 1 + 1
+    pub const SIZE: usize = 16 + 32 + 8 + 1 + 1;
 }
 
 #[account]

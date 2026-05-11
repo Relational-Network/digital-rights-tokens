@@ -31,6 +31,7 @@ pub fn create_pool_handler(ctx: Context<CreatePool>, pool_id: [u8; 16]) -> Resul
     pool.uuid = pool_id;
     pool.owner = ctx.accounts.owner.key();
     pool.created_at = now;
+    pool.sealed = false;
     pool.bump = ctx.bumps.pool;
 
     emit!(PoolCreated {
