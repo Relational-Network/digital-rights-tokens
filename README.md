@@ -31,6 +31,7 @@ distinguishing "never granted" from "granted then revoked" after a `Grant` PDA
 has been closed.
 
 Program ID: `8N5hVnK81rWhwfhxt9LfjrbeVT83Jjgy4dKyy4q6HKjk`
+Deployed on devnet — [view on Solana Explorer](https://explorer.solana.com/address/8N5hVnK81rWhwfhxt9LfjrbeVT83Jjgy4dKyy4q6HKjk?cluster=devnet).
 
 ## Events
 
@@ -95,7 +96,7 @@ solana balance
 ```bash
 anchor keys sync
 anchor build
-anchor deploy --provider.cluster localnet
+anchor program deploy --provider.cluster localnet
 ```
 
 5) Stream events from the running program
@@ -106,10 +107,11 @@ solana logs 8N5hVnK81rWhwfhxt9LfjrbeVT83Jjgy4dKyy4q6HKjk
 
 ## Deploy on devnet
 
-1) Configure CLI for devnet
+1) Configure CLI for devnet, with a cluster-scoped keypair so a slip can't touch mainnet
 
 ```bash
-solana config set --url devnet
+solana-keygen new --outfile ~/.config/solana/devnet.json
+solana config set --url devnet --keypair ~/.config/solana/devnet.json
 solana config get
 ```
 
@@ -127,14 +129,15 @@ anchor keys sync
 anchor build
 ```
 
-4) Deploy
+4) Deploy (also uploads the IDL to chain under PDA seed `idl`)
 
 ```bash
-anchor deploy --provider.cluster devnet
+anchor program deploy --provider.cluster devnet
 ```
 
 Notes:
 - `anchor keys sync` rewrites `declare_id!` in [lib.rs](programs/digital_rights_tokens/src/lib.rs) and the `[programs.*]` block in [Anchor.toml](Anchor.toml) to match the deploy keypair at `target/deploy/digital_rights_tokens-keypair.json`. Run it whenever those drift; always rebuild after.
+- `anchor deploy` (without `program`) is deprecated; both wrap `solana program deploy` plus IDL upload.
 - Devnet airdrops are rate-limited; if `solana airdrop` fails, try the web faucet at <https://faucet.solana.com>.
 
 ## Security audit
