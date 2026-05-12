@@ -1,0 +1,9 @@
+[advisories]
+ignore = [
+    "RUSTSEC-2021-0139", # ansi_term unmaintained — litesvm dev-dep only
+    "RUSTSEC-2025-0141", # bincode 1.x unmaintained — Solana wire format, no upstream fix
+    "RUSTSEC-2024-0388", # derivative unmaintained — proc-macro via ark-*/solana-poseidon
+    "RUSTSEC-2025-0161", # libsecp256k1 unmaintained — dev-dep via litesvm/agave-syscalls
+    "RUSTSEC-2024-0436", # paste unmaintained — proc-macro via ark-ff
+    "RUSTSEC-2026-0097", # rand 0.7 unsound — dev-dep via libsecp256k1, not exercised
+]
